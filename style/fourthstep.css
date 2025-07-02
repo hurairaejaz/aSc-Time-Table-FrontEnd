@@ -1,0 +1,124 @@
+.wizard-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1050;
+    display: flex; /* Show by default */
+    justify-content: center;
+    align-items: center;
+}
+
+.wizard-content {
+    background: white;
+    width: 90%;
+    max-width: 1100px;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.wizard-header {
+    background: #2c5aa0;
+    color: white;
+    padding: 15px 20px;
+}
+
+.wizard-body {
+    padding: 20px;
+    overflow-y: auto;
+    max-height: calc(90vh - 150px);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.data-table th {
+    background: #f8f9fa;
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+.data-table input, 
+.data-table select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.action-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sidebar-actions {
+    margin-top: 20px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.divisions-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.wizard-footer {
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+}
+
+.asc-btn {
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+
+.asc-btn-primary {
+    background: #2c5aa0;
+    color: white;
+    border: none;
+}
+
+.asc-btn-primary:hover {
+    background: #234a8a;
+}
+
+.asc-btn-outline {
+    background: transparent;
+    border: 1px solid #ced4da;
+    color: #495057;
+}
+
+.asc-btn-outline:hover {
+    background: #f8f9fa;
+}
+
+.footer-buttons {
+    display: flex;
+    gap: 10px;
+}

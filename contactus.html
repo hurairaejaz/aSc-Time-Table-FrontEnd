@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Contact Us Modal (Auto Open on Page Load) -->
+    <div class="modal fade show" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true" style="display: block;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">HelpDesk - Authors</h5>
+                    <button type="button" class="btn-close" onclick="navigateToMain()" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="images/flareSolutions.png" alt="Company Logo" width="100">
+                    <h5 class="mt-3"> Flare Solutions</h5>
+                    <p>Dr. Nauman Riaz<br>Tel: +92 300 9503200</p>
+                    <p>Huraira Ejaz <br>Tel: +92 313 0587321</p>
+                    <p>Email: <a href="mailto:support@asctt.com">hurairaejaz@gmail.com</a></p>
+                    <p>Website: <a href="https://www.linkedin.com/in/huraira-ejaz-971b83259/" target="_blank">LinkedIn</a></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="navigateToMain()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Navigation -->
+    <script src="js/contactus.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

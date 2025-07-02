@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASC Timetable - Wizard Step 2</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+   <link rel="stylesheet" href="style/secondstep.css">
+</head>
+<body>
+    <div class="wizard-container">
+        <div class="wizard-header">
+            <h1>Wizard : Step 2 of 7</h1>
+            <p>Please tell us a bit more about your school. Do not worry if you are not sure, you can change this anytime later:</p>
+        </div>
+        
+        <table class="question-table">
+            <tr>
+                <td class="question-text">Which word do you use in your school 'Course' or 'Subject'?</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="courseSubject" value="subject" class="option-radio"> Subject
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="courseSubject" value="course" class="option-radio"> Course
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="courseSubject" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Students are organized into classes(groups) that have the same(nearly the same) schedule. Like 6A, 603, 63, 6HT etc. Sometimes they are divided into groups.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="organizedClasses" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="organizedClasses" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="organizedClasses" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Some or all students have individual schedule based on their course requests.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="individualSchedule" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="individualSchedule" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="individualSchedule" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We use Options: student can select one subject from 5 possible as Option A. But these 5 subjects are placed on the same period in the timetable.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="subjectOptions" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="subjectOptions" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="subjectOptions" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We have multiple buildings and teachers need to travel between them. Some breaks might not be long enough for the teacher to go to different building.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="multipleBuildings" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="multipleBuildings" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="multipleBuildings" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We have different schedules in different weeks</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="differentWeeks" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="differentWeeks" value="no" class="option-radio" > No
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="section-divider">
+            <span class="section-title">Additional Scheduling Information</span>
+        </div>
+
+        <table class="question-table">
+            <tr>
+                <td class="question-text">We teach on more than 5 days (Saturdays or for example 8 day cycles)</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="moreThan5Days" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="moreThan5Days" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="moreThan5Days" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We have lessons that can be only in certain TERM, the software can even choose in which term the lesson can be placed.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="termSpecificLessons" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="termSpecificLessons" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="termSpecificLessons" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Our teachers cannot teach more than certain number of lessons consecutively.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="consecutiveLessonsLimit" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="consecutiveLessonsLimit" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="consecutiveLessonsLimit" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We try to avoid gaps in teacher's schedules.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="avoidTeacherGaps" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="avoidTeacherGaps" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="avoidTeacherGaps" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Student has to have same subject on the same period on each day.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="consistentSubjectPeriods" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="consistentSubjectPeriods" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="consistentSubjectPeriods" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Our students can have gaps in the schedule. They can go to library, study hall etc.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="studentGapsAllowed" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="studentGapsAllowed" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="studentGapsAllowed" value="someNotSure" class="option-radio"> Some/Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Some older kids may come later to the school. For example they may come to 2nd period.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="lateStartOlderKids" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="lateStartOlderKids" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="lateStartOlderKids" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">Some kids can start with 0th period - one hour before the regular school starts.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="zeroPeriod" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="zeroPeriod" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="zeroPeriod" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">We have two shifts - some kids come in the morning, some in the afternoon.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="twoShifts" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="twoShifts" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="twoShifts" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="question-text">If a student has 3 lessons per week - it is ok that he has 2 on one day and 1 on another. These 3 lessons do not need to be on three different days.</td>
+                <td>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="unevenLessonDistribution" value="yes" class="option-radio"> Yes
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="unevenLessonDistribution" value="no" class="option-radio"> No
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="unevenLessonDistribution" value="notSure" class="option-radio" > Not sure
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        
+        <div class="wizard-footer">
+            <button class="btn btn-previous">Previous</button>
+            <div>
+                <button class="btn btn-next" onclick="openWizard()">Next</button>
+                <button class="btn  action-button btn-close" >Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/secondstep.js"></script>
+</body>
+</html>

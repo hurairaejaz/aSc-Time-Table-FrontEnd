@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Data Editor</title>
+    <!-- SheetJS library for Excel handling -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        .ribbon-item {
+            cursor: pointer;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .ribbon-item:hover {
+            background-color: #f0f0f0;
+        }
+        .ribbon-item img {
+            width: 50px;
+            height: 50px;
+        }
+        #excel-editor {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .editor-container {
+            background: white;
+            width: 90%;
+            height: 80%;
+            padding: 20px;
+            border-radius: 10px;
+            overflow: auto;
+        }
+        #excel-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #excel-table th, #excel-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        #excel-table th {
+            background-color: #f2f2f2;
+            position: sticky;
+            top: 0;
+        }
+        .editor-toolbar {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="excel-editor">
+        <div class="editor-container">
+            <div class="editor-toolbar">
+                <button id="save-btn">Save Changes</button>
+                <button id="close-btn">Close Editor</button>
+                <input type="file" id="file-input" accept=".xlsx,.xls" style="display: none;">
+                <button id="import-btn">Import Excel</button>
+            </div>
+            <div id="table-container">
+                <table id="excel-table"></table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let teacherData = [];
+        let originalData = [];
+        const teacherRibbon = document.getElementById('teacher-ribbon');
+        const excelEditor = document.getElementById('excel-editor');
+        const tableContainer = document.getElementById('table-container');
+        const excelTable = document.getElementById('excel-table');
+        const saveBtn = document.getElementById('save-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const importBtn = document.getElementById('import-btn');
+        const fileInput = document.getElementById('file-input');
+
+        // Path to your teachers Excel file (adjust as needed)
+        const TEACHERS_EXCEL_FILE = 'data/teachers.xlsx';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load teacher data when ribbon is clicked
+            teacherRibbon.addEventListener('click', loadTeacherData);
+            
+            // Set up button event listeners
+            saveBtn.addEventListener('click', saveChanges);
+            closeBtn.addEventListener('click', closeEditor);
+            importBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileImport);
+            
+            // Set up auto-save on cell changes
+            excelTable.addEventListener('input', debounce(autoSaveChanges, 1000));
+        });
+
+        // Load teacher data from Excel file
+        async function loadTeacherData() {
+            try {
+                const response = await fetch(TEACHERS_EXCEL_FILE);
+                const arrayBuffer = await response.arrayBuffer();
+                const data = new Uint8Array(arrayBuffer);
+                const workbook = XLSX.read(data, { type: 'array' });
+                
+                // Get first sheet
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                
+                // Convert to JSON
+                teacherData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                originalData = JSON.parse(JSON.stringify(teacherData));
+                
+                // Display in table
+                displayExcelData(teacherData);
+                excelEditor.style.display = 'flex';
+            } catch (error) {
+                console.error('Error loading teacher data:', error);
+                alert('Failed to load teacher data. Please try again.');
+            }
+        }
+
+        // Display Excel data in HTML table
+        function displayExcelData(data) {
+            excelTable.innerHTML = '';
+            
+            if (data.length === 0) {
+                excelTable.innerHTML = '<tr><td colspan="10">No data available</td></tr>';
+                return;
+            }
+            
+            // Create header row
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            
+            data[0].forEach((header, index) => {
+                const th = document.createElement('th');
+                th.textContent = header || `Column ${index + 1}`;
+                headerRow.appendChild(th);
+            });
+            
+            thead.appendChild(headerRow);
+            excelTable.appendChild(thead);
+            
+            // Create data rows
+            const tbody = document.createElement('tbody');
+            
+            for (let i = 1; i < data.length; i++) {
+                const row = document.createElement('tr');
+                
+                data[i].forEach((cell, index) => {
+                    const td = document.createElement('td');
+                    td.contentEditable = true;
+                    td.textContent = cell || '';
+                    row.appendChild(td);
+                });
+                
+                tbody.appendChild(row);
+            }
+            
+            excelTable.appendChild(tbody);
+        }
+
+        // Save changes back to Excel file
+        async function saveChanges() {
+            try {
+                // Update teacherData from table
+                updateDataFromTable();
+                
+                // Create new workbook
+                const workbook = XLSX.utils.book_new();
+                const worksheet = XLSX.utils.aoa_to_sheet(teacherData);
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Teachers');
+                
+                // Generate Excel file
+                const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+                
+                // Save to server (in a real app, you would send to your backend)
+                await saveToServer(excelBuffer);
+                
+                alert('Changes saved successfully!');
+                originalData = JSON.parse(JSON.stringify(teacherData));
+            } catch (error) {
+                console.error('Error saving changes:', error);
+                alert('Failed to save changes. Please try again.');
+            }
+        }
+
+        // Auto-save changes when cells are edited
+        function autoSaveChanges() {
+            updateDataFromTable();
+            
+            // Check if data has changed
+            if (JSON.stringify(teacherData) !== JSON.stringify(originalData)) {
+                saveChanges();
+            }
+        }
+
+        // Update teacherData from table content
+        function updateDataFromTable() {
+            const rows = excelTable.querySelectorAll('tbody tr');
+            teacherData = [teacherData[0]]; // Keep headers
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const rowData = [];
+                
+                cells.forEach(cell => {
+                    rowData.push(cell.textContent.trim());
+                });
+                
+                teacherData.push(rowData);
+            });
+        }
+
+        // Close the editor
+        function closeEditor() {
+            excelEditor.style.display = 'none';
+        }
+
+        // Handle Excel file import
+        function handleFileImport(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                teacherData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                originalData = JSON.parse(JSON.stringify(teacherData));
+                displayExcelData(teacherData);
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Simulate saving to server (replace with actual API call)
+        async function saveToServer(data) {
+            // In a real implementation, you would send this to your backend
+            console.log('Saving data to server...');
+            
+            // Example using fetch API:
+            /*
+            const formData = new FormData();
+            formData.append('file', new Blob([data]), 'teachers.xlsx');
+            
+            const response = await fetch('/api/save-teachers', {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to save to server');
+            }
+            */
+            
+            // For demo purposes, we'll just log success
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    console.log('Data saved successfully');
+                    resolve();
+                }, 500);
+            });
+        }
+
+        // Debounce function to limit auto-save frequency
+        function debounce(func, wait) {
+            let timeout;
+            return function() {
+                const context = this, args = arguments;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    func.apply(context, args);
+                }, wait);
+            };
+        }
+    </script>
+</body>
+</html>

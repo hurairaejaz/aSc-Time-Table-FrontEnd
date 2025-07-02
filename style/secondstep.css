@@ -1,0 +1,136 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.wizard-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.wizard-header {
+    background: #2c5aa0;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+.wizard-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.wizard-header p {
+    margin: 10px 0 0;
+    color: black;
+}
+
+.question-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.question-table tr:not(:last-child) {
+    border-bottom: 1px solid #eee;
+}
+
+.question-table td {
+    padding: 15px 0;
+    vertical-align: top;
+}
+
+.question-text {
+    font-weight: 500;
+    width: 60%;
+}
+
+.options-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.option-radio {
+    margin-right: 8px;
+}
+
+.section-divider {
+    margin: 30px 0 20px;
+    border-top: 1px dashed #ddd;
+    position: relative;
+}
+
+.section-title {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: white;
+    padding: 0 10px;
+    color: #7f8c8d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wizard-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-previous {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+.btn-previous:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-next {
+    background-color: #2c5aa0;
+    color: white;
+}
+
+.btn-next:hover {
+    background-color: #2980b9;
+}
+
+.btn-close {
+    background-color: transparent;
+    border:solid red;
+    border-radius: 4px;
+    color: red;
+    
+}
+
+.btn-close:hover {
+    background-color: red;
+    color: white;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aSc Timetables 2025 - Step 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="style/popup.css">
+</head>
+<body>
+    <div class="popup-overlay">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h1>aSc Timetables 2025</h1>
+                <h2>Wizard : Step 1 of 7</h2>
+            </div>
+            
+            <div class="popup-content">
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-label">Name of the school:</div>
+                        <div class="form-input">
+                            <input type="text" id="schoolName" placeholder="Enter school name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-label">Academic year:</div>
+                        <div class="form-input">
+                            <input type="text" id="academicYear" value="2025/2026">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-label">Registration name</div>
+                        <div class="form-input">
+                            <input type="text" id="registrationName" placeholder="Optional">
+                            <a class="change-link">Change</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Timetable Structure</h3>
+                    <div class="settings-grid">
+                        <div>
+                            <label>Periods per day:</label>
+                            <select id="periodsPerDay">
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                            </select>
+                            <div class="change-link" style="margin-top: 5px; display: inline-block;">Bell times / Rename periods</div>
+                        </div>
+                        
+                        <div>
+                            <label>Number of days:</label>
+                            <select id="numberOfDays">
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                            <div class="change-link" style="margin-top: 5px; display: inline-block;">Rename days</div>
+                        </div>
+                        
+                        <div>
+                            <label>Weekend:</label>
+                            <select id="weekend">
+                                <option value="Saturday-Sunday">Saturday - Sunday</option>
+                                <option value="Friday-Saturday">Friday - Saturday</option>
+                                <option value="Sunday-Monday">Sunday - Monday</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="multiTerm">
+                    <label for="multiTerm">I want to create multi term or multi-week timetable that will be different in each week or term</label>
+                </div>
+            </div>
+            
+            <div class="popup-footer">
+                <button class="btn btn-primary" id="btnNext" onclick="saveData()">Next</button>
+                <button class="btn btn-outline-danger action-button" id="btnCancel" onclick="closePopup()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/popup.js"></script>
+</body>
+</html>

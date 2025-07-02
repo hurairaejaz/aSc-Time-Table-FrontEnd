@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, sans-serif;
+    /* background-color: aqua; */
+}
+
+/* Ribbon Bar */
+.ribbon-bar {
+    background: #f8f9fa;
+    padding: 5px 0;
+    border-bottom: 2px solid #ddd;
+}
+
+.ribbon-item {
+    text-align: center;
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.ribbon-item img {
+    width: 40px;
+    height: 40px;
+}
+
+.ribbon-item p {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #333;
+}
+
+.ribbon-item:hover {
+    transform: translateY(-5px);
+    background-color:gray;
+}
+
+/* Main Content */
+.container-fluid:hover {
+    background-color: lightgray;
+   
+}
+.container h3 {
+    margin-top: 20px;
+}
+.nav-item:hover {
+    transform: translateY(-5px);
+    background-color:whitesmoke;
+}
+   
+
+
+.feature-box img{
+width:100px;
+height:100px;
+}
+.feature-box:hover {
+    transform: translateY(-5px);
+    background-color:gray
+     ;
+}
+
+/* Footer */
+footer {
+    background: #f8f9fa;
+    border-top: 1px solid #ddd;
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASC Timetables - Subject Wizard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/thirdstep.css">
+</head>
+<body>
+
+<!-- Subject Wizard Modal - Now shows automatically -->
+<div class="wizard-popup" id="subjectWizard">
+    <div class="wizard-content">
+        <div class="wizard-header">
+            <h3 class="mb-0">
+                <i class="fas fa-book-open me-2"></i>
+                Wizard: Step 3 of 7
+            </h3>
+        </div>
+        
+        <div class="wizard-body">
+            <h4>Enter subjects:</h4>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Short</th>
+                            <th>Count</th>
+                            <th>Time off</th>
+                            <th>Distribut...</th>
+                            <th>Homework prep...</th>
+                            <th>Max. on...</th>
+                            <th>Do</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectTableBody">
+                        <tr>
+                            <td><input type="text" placeholder="Mathematics"></td>
+                            <td><input type="text" placeholder="MATH"></td>
+                            <td><input type="number" value="5" min="1"></td>
+                            <td><input type="text" placeholder="After lunch"></td>
+                            <td><select><option>Evenly</option><option>Block</option></select></td>
+                            <td><input type="number" value="1" min="0"></td>
+                            <td><input type="number" value="2" min="1"></td>
+                            <td>
+                                <button class="asc-btn asc-btn-outline" onclick="editSubject(0)">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="asc-btn asc-btn-outline" onclick="removeSubject(0)">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="action-buttons">
+                <div>
+                    <button class="asc-btn asc-btn-outline" onclick="showHelp('subjects')">
+                        <i class="fas fa-question-circle"></i> Help
+                    </button>
+                    <button class="asc-btn asc-btn-outline" onclick="importSubjects()">
+                        <i class="fas fa-file-import"></i> Import
+                    </button>
+                    <button class="asc-btn asc-btn-outline" onclick="saveData()">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+                <button class="asc-btn asc-btn-primary" onclick="addSubject()">
+                    <i class="fas fa-plus"></i> Add Subject
+                </button>
+            </div>
+            
+            <div class="sidebar-actions">
+                <h5>New</h5>
+                <button class="asc-btn asc-btn-outline" onclick="editSelectedSubjects()">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="removeSelectedSubjects()">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="manageLessons()">
+                    <i class="fas fa-tasks"></i> Lessons
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="setTimeOff()">
+                    <i class="fas fa-clock"></i> Time Off
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="setConstraints()">
+                    <i class="fas fa-sliders-h"></i> Constraints
+                </button>
+            </div>
+        </div>
+        
+        <div class="wizard-footer">
+            <button class="asc-btn asc-btn-outline" onclick="previousStep()">
+                 Previous
+            </button>
+            <div class="footer-buttons">
+                <button class="asc-btn asc-btn-primary" onclick="nextStep()">
+                   Next
+                </button>
+                <button class="btn btn-outline-danger" onclick="closeWizard()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/thirdstep.js"></script>
+</body>
+</html>

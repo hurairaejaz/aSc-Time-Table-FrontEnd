@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Relations Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4285f4;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --warning-color: #fbbc05;
+            --info-color: #17a2b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .student-portal {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .portal-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+
+        .portal-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: 80px repeat(5, 1fr);
+            gap: 2px;
+            background-color: #e0e0e0;
+            border: 1px solid #ddd;
+        }
+
+        .timetable-slot {
+            background-color: white;
+            padding: 8px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .time-label {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .day-label {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .subject-block {
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .subject-name {
+            font-weight: bold;
+            display: block;
+        }
+
+        .instructor-name {
+            font-size: 12px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .request-item {
+            border-left: 4px solid var(--primary-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .request-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .message-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .message-instructor {
+            background-color: #e9f5ff;
+            margin-left: 20%;
+        }
+
+        .message-student {
+            background-color: #f0f0f0;
+            margin-right: 20%;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Subject color classes (matching timetable colors) */
+        .color-1 { background-color: #4285f4; }
+        .color-2 { background-color: #34a853; }
+        .color-3 { background-color: #ea4335; }
+        .color-4 { background-color: #fbbc05; color: #333; }
+        .color-5 { background-color: #673ab7; }
+        .color-6 { background-color: #ff5722; }
+        .color-7 { background-color: #009688; }
+        .color-8 { background-color: #9c27b0; }
+    </style>
+</head>
+<body>
+    <div class="student-portal">
+        <div class="portal-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3><i class="mdi mdi-account-group me-2"></i> Student Relations Portal</h3>
+                <div>
+                    <span class="badge bg-light text-dark me-2">Student ID: S2023001</span>
+                    <button class="btn btn-sm btn-light">
+                        <i class="mdi mdi-logout"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="portal-card">
+                    <div class="card-header">
+                        <i class="mdi mdi-account-circle me-2"></i> Student Profile
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="mdi mdi-account" style="font-size: 40px;"></i>
+                            </div>
+                            <h5 class="mt-2 mb-0">Alex Johnson</h5>
+                            <p class="text-muted">Grade 11, Section A</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Student ID</label>
+                            <input type="text" class="form-control" value="S2023001" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" value="alex.johnson@school.edu">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" value="+1 (555) 123-4567">
+                        </div>
+
+                        <button class="btn btn-primary w-100">
+                            <i class="mdi mdi-content-save"></i> Update Profile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="portal-card">
+                    <div class="card-header">
+                        <i class="mdi mdi-calendar-clock me-2"></i> Upcoming Events
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-danger text-white rounded-2 text-center me-3" style="width: 50px; padding: 5px;">
+                                <div class="fw-bold">15</div>
+                                <small>OCT</small>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Midterm Exams</h6>
+                                <small class="text-muted">All day</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="bg-success text-white rounded-2 text-center me-3" style="width: 50px; padding: 5px;">
+                                <div class="fw-bold">20</div>
+                                <small>OCT</small>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Science Fair</h6>
+                                <small class="text-muted">10:00 AM - 2:00 PM</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start">
+                            <div class="bg-info text-white rounded-2 text-center me-3" style="width: 50px; padding: 5px;">
+                                <div class="fw-bold">25</div>
+                                <small>OCT</small>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Parent-Teacher Meeting</h6>
+                                <small class="text-muted">4:00 PM - 6:00 PM</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <ul class="nav nav-pills mb-3" id="student-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="timetable-tab" data-bs-toggle="pill" data-bs-target="#timetable" type="button" role="tab">
+                            <i class="mdi mdi-calendar-text me-1"></i> My Timetable
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="requests-tab" data-bs-toggle="pill" data-bs-target="#requests" type="button" role="tab">
+                            <i class="mdi mdi-send me-1"></i> My Requests
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="messages-tab" data-bs-toggle="pill" data-bs-target="#messages" type="button" role="tab">
+                            <i class="mdi mdi-email me-1"></i> Messages
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="resources-tab" data-bs-toggle="pill" data-bs-target="#resources" type="button" role="tab">
+                            <i class="mdi mdi-book-open me-1"></i> Resources
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="student-tabs-content">
+                    <div class="tab-pane fade show active" id="timetable" role="tabpanel">
+                        <div class="portal-card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="mdi mdi-calendar-text me-2"></i> Weekly Schedule</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="mdi mdi-printer"></i> Print
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="timetable-grid">
+                                    <!-- Time labels column -->
+                                    <div class="timetable-slot time-label"></div>
+                                    <div class="timetable-slot day-label">Monday</div>
+                                    <div class="timetable-slot day-label">Tuesday</div>
+                                    <div class="timetable-slot day-label">Wednesday</div>
+                                    <div class="timetable-slot day-label">Thursday</div>
+                                    <div class="timetable-slot day-label">Friday</div>
+
+                                    <!-- Time slots -->
+                                    <div class="timetable-slot time-label">8:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="8:00">
+                                        <div class="subject-block color-1">
+                                            <span class="subject-name">Mathematics</span>
+                                            <span class="instructor-name">Dr. Smith</span>
+                                        </div>
+                                    </div>
+                                    <div class="timetable-slot" data-day="2" data-time="8:00"></div>
+                                    <div class="timetable-slot" data-day="3" data-time="8:00"></div>
+                                    <div class="timetable-slot" data-day="4" data-time="8:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="8:00"></div>
+
+                                    <div class="timetable-slot time-label">9:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="9:00">
+                                        <div class="subject-block color-2">
+                                            <span class="subject-name">Physics</span>
+                                            <span class="instructor-name">Prof. Johnson</span>
+                                        </div>
+                                    </div>
+                                    <div class="timetable-slot" data-day="2" data-time="9:00"></div>
+                                    <div class="timetable-slot" data-day="3" data-time="9:00"></div>
+                                    <div class="timetable-slot" data-day="4" data-time="9:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="9:00"></div>
+
+                                    <div class="timetable-slot time-label">10:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="10:00"></div>
+                                    <div class="timetable-slot" data-day="2" data-time="10:00">
+                                        <div class="subject-block color-5">
+                                            <span class="subject-name">English</span>
+                                            <span class="instructor-name">Dr. Davis</span>
+                                        </div>
+                                    </div>
+                                    <div class="timetable-slot" data-day="3" data-time="10:00"></div>
+                                    <div class="timetable-slot" data-day="4" data-time="10:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="10:00"></div>
+
+                                    <div class="timetable-slot time-label">11:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="11:00"></div>
+                                    <div class="timetable-slot" data-day="2" data-time="11:00"></div>
+                                    <div class="timetable-slot" data-day="3" data-time="11:00">
+                                        <div class="subject-block color-8">
+                                            <span class="subject-name">Computer Science</span>
+                                            <span class="instructor-name">Prof. Moore</span>
+                                        </div>
+                                    </div>
+                                    <div class="timetable-slot" data-day="4" data-time="11:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="11:00"></div>
+
+                                    <div class="timetable-slot time-label">12:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="12:00"></div>
+                                    <div class="timetable-slot" data-day="2" data-time="12:00"></div>
+                                    <div class="timetable-slot" data-day="3" data-time="12:00"></div>
+                                    <div class="timetable-slot" data-day="4" data-time="12:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="12:00"></div>
+
+                                    <div class="timetable-slot time-label">13:00</div>
+                                    <div class="timetable-slot" data-day="1" data-time="13:00"></div>
+                                    <div class="timetable-slot" data-day="2" data-time="13:00"></div>
+                                    <div class="timetable-slot" data-day="3" data-time="13:00"></div>
+                                    <div class="timetable-slot" data-day="4" data-time="13:00"></div>
+                                    <div class="timetable-slot" data-day="5" data-time="13:00"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="requests" role="tabpanel">
+                        <div class="portal-card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="mdi mdi-send me-2"></i> My Requests</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newRequestModal">
+                                    <i class="mdi mdi-plus"></i> New Request
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="request-item">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <h6 class="mb-0">Subject Change Request</h6>
+                                        <span class="request-status status-approved">Approved</span>
+                                    </div>
+                                    <p class="mb-1">Request to change from Biology to Chemistry</p>
+                                    <small class="text-muted">Submitted: Oct 5, 2023</small>
+                                </div>
+
+                                <div class="request-item">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <h6 class="mb-0">Leave Application</h6>
+                                        <span class="request-status status-pending">Pending</span>
+                                    </div>
+                                    <p class="mb-1">Request for leave on Oct 12 due to medical appointment</p>
+                                    <small class="text-muted">Submitted: Oct 8, 2023</small>
+                                </div>
+
+                                <div class="request-item">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <h6 class="mb-0">Time Slot Change</h6>
+                                        <span class="request-status status-rejected">Rejected</span>
+                                    </div>
+                                    <p class="mb-1">Request to move Physics to afternoon slot</p>
+                                    <small class="text-muted">Submitted: Oct 1, 2023</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="messages" role="tabpanel">
+                        <div class="portal-card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="mdi mdi-email me-2"></i> Messages</span>
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newMessageModal">
+                                    <i class="mdi mdi-email-send"></i> New Message
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="message-item message-instructor">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <strong>Prof. Johnson</strong>
+                                        <small class="text-muted">Oct 7, 2023 10:15 AM</small>
+                                    </div>
+                                    <p class="mb-0">Your request for additional study materials has been approved. You can collect them from my office tomorrow.</p>
+                                </div>
+
+                                <div class="message-item message-student">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <strong>You</strong>
+                                        <small class="text-muted">Oct 6, 2023 3:45 PM</small>
+                                    </div>
+                                    <p class="mb-0">Dear Prof. Johnson, I would like to request additional study materials for the upcoming physics test.</p>
+                                </div>
+
+                                <div class="message-item message-instructor">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <strong>Dr. Smith</strong>
+                                        <small class="text-muted">Oct 5, 2023 2:30 PM</small>
+                                    </div>
+                                    <p class="mb-0">Remember we have a special math workshop this Friday at 1 PM in Room 205.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="resources" role="tabpanel">
+                        <div class="portal-card">
+                            <div class="card-header">
+                                <i class="mdi mdi-book-open me-2"></i> Study Resources
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <h5 class="mb-3">Mathematics</h5>
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-file-pdf me-2 text-danger"></i> Algebra Study Guide (PDF)
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-video me-2 text-primary"></i> Calculus Lecture Videos
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-link me-2 text-success"></i> Online Practice Problems
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="mb-3">Physics</h5>
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-file-pdf me-2 text-danger"></i> Thermodynamics Notes (PDF)
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-video me-2 text-primary"></i> Quantum Physics Tutorials
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="mb-3">English Literature</h5>
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-file-pdf me-2 text-danger"></i> Shakespeare Study Guide (PDF)
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <i class="mdi mdi-link me-2 text-success"></i> Writing Style Resources
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Request Modal -->
+    <div class="modal fade" id="newRequestModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Request</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Request Type</label>
+                        <select class="form-select">
+                            <option>Select request type</option>
+                            <option>Subject Change</option>
+                            <option>Time Slot Change</option>
+                            <option>Leave Application</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="4" placeholder="Explain your request..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Priority</label>
+                        <select class="form-select">
+                            <option>Normal</option>
+                            <option>High</option>
+                            <option>Urgent</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div class="modal fade" id="newMessageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Message</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Recipient</label>
+                        <select class="form-select">
+                            <option>Select instructor</option>
+                            <option>Dr. Smith (Mathematics)</option>
+                            <option>Prof. Johnson (Physics)</option>
+                            <option>Dr. Davis (English)</option>
+                            <option>Prof. Moore (Computer Science)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" placeholder="Message subject">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Write your message..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple script to handle tab persistence
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activate the first tab by default
+            const firstTab = new bootstrap.Tab(document.querySelector('#timetable-tab'));
+            firstTab.show();
+
+            // Save active tab to localStorage when changed
+            const tabEls = document.querySelectorAll('button[data-bs-toggle="pill"]');
+            tabEls.forEach(tabEl => {
+                tabEl.addEventListener('shown.bs.tab', function(event) {
+                    localStorage.setItem('activeStudentTab', event.target.id);
+                });
+            });
+
+            // Load active tab from localStorage if available
+            const activeTabId = localStorage.getItem('activeStudentTab');
+            if (activeTabId) {
+                const activeTab = new bootstrap.Tab(document.querySelector(`#${activeTabId}`));
+                activeTab.show();
+            }
+        });
+    </script>
+</body>
+</html>

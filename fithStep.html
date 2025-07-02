@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASC Timetables - Classroom Wizard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="style/fithStep.css">
+</head>
+<body>
+
+<!-- Classroom Wizard Modal - Shows automatically -->
+<div class="wizard-popup" id="classroomWizard">
+    <div class="wizard-content">
+        <div class="wizard-header">
+            <h3 class="mb-0">
+                <i class="fas fa-door-open me-2"></i>
+                Wizard: Step 5 of 7
+            </h3>
+        </div>
+        
+        <div class="wizard-body">
+            <h4>Enter classrooms:</h4>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Short</th>
+                            <th>Count</th>
+                            <th>Time off</th>
+                            <th>Type</th>
+                            <th>Building</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classroomTableBody">
+                        <tr>
+                            <td><input type="text" placeholder="Classroom 1"></td>
+                            <td><input type="text" placeholder="CR1"></td>
+                            <td><input type="number" value="1" min="1"></td>
+                            <td><input type="text" placeholder="Time off"></td>
+                            <td>
+                                <select>
+                                    <option>Regular</option>
+                                    <option>Lab</option>
+                                    <option>Special</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select>
+                                    <option>Main Building</option>
+                                    <option>Science Wing</option>
+                                    <option>Arts Block</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="sidebar-actions">
+                <h5>New</h5>
+                <button class="asc-btn asc-btn-outline" onclick="editSelectedClassrooms()">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="removeSelectedClassrooms()">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="manageClassroomLessons()">
+                    <i class="fas fa-tasks"></i> Lessons
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="setClassroomTimeOff()">
+                    <i class="fas fa-clock"></i> Time Off
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="setClassroomConstraints()">
+                    <i class="fas fa-sliders-h"></i> Constraints
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="removeAllClassrooms()">
+                    <i class="fas fa-trash-alt"></i> Remove All
+                </button>
+                <button class="asc-btn asc-btn-outline" onclick="generateClassrooms()">
+                    <i class="fas fa-magic"></i> Generate
+                </button>
+            </div>
+            
+            <div class="action-buttons">
+                <div>
+                    <button class="asc-btn asc-btn-outline" onclick="showHelp('classrooms')">
+                        <i class="fas fa-question-circle"></i> Help
+                    </button>
+                    <button class="asc-btn asc-btn-outline" onclick="saveClassroomData()">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="asc-btn asc-btn-outline" onclick="importClassrooms()">
+                        <i class="fas fa-file-import"></i> Import
+                    </button>
+                </div>
+                <button class="asc-btn asc-btn-primary" onclick="addClassroom()">
+                    <i class="fas fa-plus"></i> Add Classroom
+                </button>
+            </div>
+        </div>
+        
+        <div class="wizard-footer">
+            <button class="asc-btn asc-btn-outline" onclick="previousStep()">
+                 Previous
+            </button>
+            <div class="footer-buttons">
+                <button class="asc-btn asc-btn-primary" onclick=" saveAndContinue()">
+                    Next
+                </button>
+                <button class="btn btn-outline-danger" onclick="closeWizard()">
+                     Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/fifthStep.js"></script>
+</body>
+</html>
